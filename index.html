@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Genius - Smart Shopping Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Cart Genius</h1>
+            <p>Your Smart Shopping Assistant</p>
+        </div>
+        
+        <div class="content">
+            <!-- Login Screen -->
+            <div id="login-screen" class="screen active">
+                <h2>Welcome to Cart Genius</h2>
+                <p>Please enter your details to start shopping</p>
+                
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number">
+                </div>
+                
+                <button id="start-shopping" class="btn">Start Shopping</button>
+            </div>
+            
+            <!-- Budget Screen -->
+            <div id="budget-screen" class="screen">
+                <h2>Set Your Shopping Budget</h2>
+                <p>Enter your budget to help track your spending</p>
+                
+                <div class="form-group">
+                    <label for="budget">Shopping Budget (₹)</label>
+                    <input type="number" id="budget" placeholder="Enter your budget amount">
+                </div>
+                
+                <div class="quote">
+                    "A budget is telling your money where to go instead of wondering where it went."
+                </div>
+                
+                <button id="set-budget" class="btn">Set Budget & Continue</button>
+            </div>
+            
+            <!-- Product Gallery Screen -->
+            <div id="product-gallery-screen" class="screen">
+                <div class="budget-display">
+                    <h2>Your Budget</h2>
+                    <div class="budget-amount">₹<span id="current-budget">0</span></div>
+                    <div class="progress-bar">
+                        <div id="budget-progress" class="progress" style="width: 0%"></div>
+                    </div>
+                    <div id="budget-status"></div>
+                </div>
+                
+                <h2>Available Products</h2>
+                <p>Add products to your cart by clicking "Add to Cart"</p>
+                
+                <div class="product-gallery" id="product-gallery">
+                    <!-- Product cards will be added here dynamically -->
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="view-cart" class="btn">
+                        <div class="cart-icon-container">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-badge" class="cart-badge">0</span>
+                        </div>
+                        View Cart
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Shopping Cart Screen -->
+            <div id="shopping-cart-screen" class="screen">
+                <div class="budget-display">
+                    <h2>Your Budget</h2>
+                    <div class="budget-amount">₹<span id="current-budget-cart">0</span></div>
+                    <div class="progress-bar">
+                        <div id="budget-progress-cart" class="progress" style="width: 0%"></div>
+                    </div>
+                    <div id="budget-status-cart"></div>
+                </div>
+                
+                <h2>Your Shopping Cart</h2>
+                <p>Review your items before proceeding to payment</p>
+                
+                <div class="product-list">
+                    <div id="cart-items">
+                        <!-- Product items will be added here dynamically -->
+                    </div>
+                </div>
+                
+                <div class="total-section">
+                    <h3>Total Amount</h3>
+                    <div class="total-amount">₹<span id="total-amount">0.00</span></div>
+                    <div id="budget-message"></div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="proceed-payment" class="btn">Proceed to Payment</button>
+                    <button id="back-to-products" class="btn btn-secondary">Back to Products</button>
+                </div>
+            </div>
+            
+            <!-- Payment Screen -->
+            <div id="payment-screen" class="screen">
+                <h2>Payment</h2>
+                <p>Select your preferred payment method</p>
+                
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="card">
+                        <i class="fas fa-credit-card payment-icon"></i>
+                        <div>
+                            <h3>Credit/Debit Card</h3>
+                            <p>Pay with your card</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" data-method="wallet">
+                        <i class="fas fa-wallet payment-icon"></i>
+                        <div>
+                            <h3>Digital Wallet</h3>
+                            <p>Pay with UPI, PhonePe, etc.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" data-method="cash">
+                        <i class="fas fa-money-bill payment-icon"></i>
+                        <div>
+                            <h3>Cash</h3>
+                            <p>Pay with cash at checkout</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="card-details" class="payment-details">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="card-name">Name on Card</label>
+                        <input type="text" id="card-name" placeholder="John Doe">
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="expiry-date">Expiry Date</label>
+                            <input type="text" id="expiry-date" placeholder="MM/YY">
+                        </div>
+                        
+                        <div class="form-group" style="flex: 1;">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="complete-payment" class="btn">Complete Payment</button>
+                    <button id="back-to-cart" class="btn btn-secondary">Back to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Payment Success Screen -->
+            <div id="payment-success" class="screen">
+                <div class="payment-success">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>Payment Successful!</h2>
+                    <p>Thank you for shopping with Cart Genius. Your order has been confirmed and will be delivered soon.</p>
+                    <p>We appreciate your business and hope to see you again!</p>
+                    
+                    <div class="receipt" id="printable-receipt">
+                        <div class="receipt-header">
+                            <h3>Cart Genius</h3>
+                            <p>Smart Shopping Assistant</p>
+                            <p>Order Receipt</p>
+                        </div>
+                        
+                        <div class="receipt-info">
+                            <div class="receipt-date">
+                                <strong>Date:</strong> <span id="receipt-date"></span>
+                            </div>
+                            <div class="receipt-order">
+                                <strong>Order #:</strong> <span id="receipt-order-id"></span>
+                            </div>
+                        </div>
+                        
+                        <table class="receipt-items">
+                            <thead>
+                                <tr>
+                                    <th class="item-name">Item</th>
+                                    <th class="item-qty">Qty</th>
+                                    <th class="item-price">Price</th>
+                                    <th class="item-total">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receipt-items">
+                                <!-- Receipt items will be added here dynamically -->
+                            </tbody>
+                        </table>
+                        
+                        <div class="receipt-total">
+                            <strong>Total Amount: ₹<span id="receipt-total">0.00</span></strong>
+                        </div>
+                        
+                        <div class="receipt-footer">
+                            <p>Thank you for your purchase!</p>
+                            <p>For inquiries, contact: support@cartgenius.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="new-shopping" class="btn">Start New Shopping</button>
+                        <button id="print-receipt" class="btn btn-success">Print Receipt</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Welcome Popup -->
+    <div id="welcome-popup" class="welcome-popup">
+        <div class="popup-content">
+            <h2>Welcome to Cart Genius!</h2>
+            <p>Hello <span id="welcome-name">User</span>, we're excited to help you with your shopping experience.</p>
+            <button id="close-welcome" class="btn">Get Started</button>
+        </div>
+    </div>
+    
+    <!-- Budget Alert Popup -->
+    <div id="budget-alert" class="budget-alert">
+        <div class="popup-content">
+            <h2>Budget Exceeded!</h2>
+            <p>You have exceeded your budget limit. Please remove some items or adjust your cart to continue.</p>
+            <button id="close-budget-alert" class="btn">OK</button>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification">
+        Product added to cart successfully!
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
